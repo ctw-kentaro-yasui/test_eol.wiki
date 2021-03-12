@@ -1,0 +1,39 @@
+# 結論(たぶん)
+
+* .gitattributesでリポジトリ上の改行コードは統一されるが、autocrlfの設定を統一しないと自動生成コードの差分で問題が出る
+* ローカルでの改行コードの統一が必要
+  * すなわち**autocrlfの統一も必要**
+
+|リポジトリ|ローカル|.gitattributes|core.autocrlf|
+|--|--|--|--|
+|LF|LF|eol=lf|false|
+|LF|CRLF|eol=lf(不要)|true|
+
+## 問題になるケース
+
+### autocrlf=false
+
+* 自動出力系は明示的に改行コードをLFにする必要がある
+* WriteLineとかはマズいかも
+* LFに対応していないテキストエディタ？
+
+### autocrlf=true
+
+* リポジトリローカルで設定するとき、cloneの時点では反映できない
+* 勝手に変換されたらマズイもの
+  * WSL用のシェルスクリプト？
+  * Docker on Windowsのファイル？
+
+## .gitattributesによる設定
+
+* リポジトリの状態が設定とずれていると問題が出る
+  * 差分が出る
+  * reset(revert,破棄)で戻せない
+  * ブランチ切り替えができない
+  * `git add --renormalize .`で直せるっぽい
+* 全員がautocrlf=trueであれば設定は不要
+  * 紛れ込みを防ぐことはできる
+
+## リポジトリをLF以外で統一
+
+* autocrlfが使い物にならなくなる
