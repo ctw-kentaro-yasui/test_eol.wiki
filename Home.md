@@ -6,16 +6,18 @@
 
 |リポジトリ|ローカル|.gitattributes|core.autocrlf|
 |--|--|--|--|
-|LF|LF|eol=lf|falseinput|
+|LF|LF|eol=lf|false/input|
 |LF|CRLF|eol=lf(不要)|true|
 
 ## 問題になるケース
 
-### autocrlf=false\|input
+### autocrlf=false/input
 
 * 自動出力系は明示的に改行コードをLFにする必要がある
-* WriteLineとかはマズいかも
-* LFに対応していないテキストエディタ？
+  * WriteLineはダメ
+  * T4？
+* LFに対応していないもの
+  * T4(.tt)？
 
 ### autocrlf=true
 
