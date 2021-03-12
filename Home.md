@@ -6,12 +6,12 @@
 
 |リポジトリ|ローカル|.gitattributes|core.autocrlf|
 |--|--|--|--|
-|LF|LF|eol=lf|false|
+|LF|LF|eol=lf|falseinput|
 |LF|CRLF|eol=lf(不要)|true|
 
 ## 問題になるケース
 
-### autocrlf=false
+### autocrlf=false\|input
 
 * 自動出力系は明示的に改行コードをLFにする必要がある
 * WriteLineとかはマズいかも
@@ -23,6 +23,8 @@
 * 勝手に変換されたらマズイもの
   * WSL用のシェルスクリプト？
   * Docker on Windowsのファイル？
+  * むしろこれらに.gitattributesを設定するべき？
+    * binaryにしないといけないのかな。それも気持ち悪いな
 
 ## .gitattributesによる設定
 
